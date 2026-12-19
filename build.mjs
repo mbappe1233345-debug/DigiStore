@@ -1,0 +1,325 @@
+import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const root = dirname(fileURLToPath(import.meta.url));
+const config = JSON.parse(readFileSync(join(root, "config.json"), "utf8"));
+const canonicalBaseUrl = String(config.canonicalBaseUrl || "").replace(/\/+$/, "");
+
+if (!canonicalBaseUrl) {
+  throw new Error("config.json must set canonicalBaseUrl");
+}
+
+const PRODUCT_URLS = new Set([
+  "https://paydayready.gumroad.com/l/2027-budget-debt-spreadsheet",
+  "https://paydayready.gumroad.com/l/survive-january-workbook",
+  "https://paydayready.gumroad.com/l/60-ai-finance-prompts",
+  "https://paydayready.gumroad.com/l/complete-2027-budget-bundle",
+  "https://paydayready.gumroad.com/l/free-january-bill-triage",
+]);
+
+const articles = [
+  {
+    slug: "debit-order-tracker",
+    source: "content/debit-order-tracker.md",
+  },
+  {
+    slug: "debt-snowball-vs-avalanche-spreadsheet",
+    source: "content/debt-snowball-vs-avalanche-spreadsheet.md",
+  },
+];
+
+function escapeHtml(value) {
+  return String(value)
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;");
+}
+
+function escapeAttr(value) {
+  return escapeHtml(value).replaceAll("'", "&#39;");
+}
+
+function pageUrl(path) {
+  if (path === "/") return `${canonicalBaseUrl}/`;
+  return `${canonicalBaseUrl}${path}`;
+}
+
+function withUtm(url, campaign) {
+  const parsed = new URL(url);
+  parsed.searchParams.set("utm_source", config.utmSource);
+  parsed.searchParams.set("utm_medium", config.utmMedium);
+  parsed.searchParams.set("utm_campaign", campaign);
+  return parsed.toString();
+}
+
+function renderInline(text, campaign) {
+  const tokens = [];
+  const pattern = /\[([^\]]+)\]\((https?:\/\/[^)]+)\)/g;
+  let lastIndex = 0;
+  let match;
+
+  while ((match = pattern.exec(text)) !== null) {
+    if (match.index > lastIndex) {
+      tokens.push({ type: "text", value: text.slice(lastIndex, match.index) });
+    }
+    tokens.push({ type: "link", text: match[1], href: match[2] });
+    lastIndex = match.index + match[0].length;
+  }
+
+  if (lastIndex < text.length) {
+    tokens.push({ type: "text", value: text.slice(lastIndex) });
+  }
+
+  return tokens
+    .map((token) => {
+      if (token.type === "link") {
+        let href = token.href;
+        if (PRODUCT_URLS.has(href)) {
+          href = withUtm(href, campaign);
+        }
+        return `<a href="${escapeAttr(href)}">${renderEmphasis(token.text)}</a>`;
+      }
+      return renderEmphasis(token.value);
+    })
+    .join("");
+}
+
+function renderEmphasis(text) {
+  let html = escapeHtml(text);
+  html = html.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+  html = html.replace(/(^|[^*])\*([^*]+)\*(?!\*)/g, "$1<em>$2</em>");
+  return html;
+}
+
+function isTableSeparator(line) {
+  return /^\|?\s*:?-{3,}:?\s*(\|\s*:?-{3,}:?\s*)+\|?$/.test(line.trim());
+}
+
+function splitTableRow(line) {
+  let trimmed = line.trim();
+  if (trimmed.startsWith("|")) trimmed = trimmed.slice(1);
+  if (trimmed.endsWith("|")) trimmed = trimmed.slice(0, -1);
+  return trimmed.split("|").map((cell) => cell.trim());
+}
+
+function parseMarkdown(markdown, campaign) {
+  const lines = markdown.replace(/\r\n/g, "\n").split("\n");
+  const blocks = [];
+  let i = 0;
+  let title = "";
+  let opening = "";
+
+  while (i < lines.length) {
+    const line = lines[i];
+
+    if (line.trim() === "") {
+      i += 1;
+      continue;
+    }
+
+    if (line.startsWith("# ")) {
+      title = line.slice(2).trim();
+      blocks.push(`<h1>${renderInline(title, campaign)}</h1>`);
+      i += 1;
+      continue;
+    }
+
+    if (line.startsWith("## ")) {
+      blocks.push(`<h2>${renderInline(line.slice(3).trim(), campaign)}</h2>`);
+      i += 1;
+      continue;
+    }
+
+    if (line.trim().startsWith("|") && i + 1 < lines.length && isTableSeparator(lines[i + 1])) {
+      const headers = splitTableRow(line);
+      i += 2;
+      const rows = [];
+      while (i < lines.length && lines[i].trim().startsWith("|")) {
+        rows.push(splitTableRow(lines[i]));
+        i += 1;
+      }
+      const thead = `<thead><tr>${headers
+        .map((cell) => `<th>${renderInline(cell, campaign)}</th>`)
+        .join("")}</tr></thead>`;
+      const tbody = `<tbody>${rows
+        .map(
+          (row) =>
+            `<tr>${row.map((cell) => `<td>${renderInline(cell, campaign)}</td>`).join("")}</tr>`
+        )
+        .join("")}</tbody>`;
+      blocks.push(`<div class="table-wrap"><table>${thead}${tbody}</table></div>`);
+      continue;
+    }
+
+    if (/^[-*] /.test(line)) {
+      const items = [];
+      while (i < lines.length && /^[-*] /.test(lines[i])) {
+        items.push(`<li>${renderInline(lines[i].replace(/^[-*] /, ""), campaign)}</li>`);
+        i += 1;
+      }
+      blocks.push(`<ul>${items.join("")}</ul>`);
+      continue;
+    }
+
+    if (/^\d+\. /.test(line)) {
+      const items = [];
+      while (i < lines.length && /^\d+\. /.test(lines[i])) {
+        items.push(`<li>${renderInline(lines[i].replace(/^\d+\. /, ""), campaign)}</li>`);
+        i += 1;
+      }
+      blocks.push(`<ol>${items.join("")}</ol>`);
+      continue;
+    }
+
+    const paragraphLines = [line];
+    i += 1;
+    while (
+      i < lines.length &&
+      lines[i].trim() !== "" &&
+      !lines[i].startsWith("#") &&
+      !/^[-*] /.test(lines[i]) &&
+      !/^\d+\. /.test(lines[i]) &&
+      !lines[i].trim().startsWith("|")
+    ) {
+      paragraphLines.push(lines[i]);
+      i += 1;
+    }
+    const paragraph = paragraphLines.join(" ").trim();
+    if (!opening) opening = paragraph;
+    blocks.push(`<p>${renderInline(paragraph, campaign)}</p>`);
+  }
+
+  return { title, opening, html: blocks.join("\n") };
+}
+
+function metaDescription(opening) {
+  const plain = opening
+    .replace(/\[([^\]]+)\]\((https?:\/\/[^)]+)\)/g, "$1")
+    .replace(/\*\*([^*]+)\*\*/g, "$1")
+    .replace(/\*([^*]+)\*/g, "$1")
+    .trim();
+  const sentenceMatch = plain.match(/^(.+?[.!?])(?:\s|$)/);
+  const sentence = sentenceMatch ? sentenceMatch[1] : plain;
+  if (sentence.length <= 160) return sentence;
+  return `${sentence.slice(0, 157).replace(/\s+\S*$/, "")}...`;
+}
+
+function layout({ title, description, canonicalPath, body, extraHead = "" }) {
+  const canonical = pageUrl(canonicalPath);
+  const fullTitle = title;
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>${escapeHtml(fullTitle)}</title>
+  <meta name="description" content="${escapeAttr(description)}">
+  <link rel="canonical" href="${escapeAttr(canonical)}">
+  <meta property="og:type" content="${canonicalPath === "/" ? "website" : "article"}">
+  <meta property="og:site_name" content="${escapeAttr(config.siteName)}">
+  <meta property="og:title" content="${escapeAttr(fullTitle)}">
+  <meta property="og:description" content="${escapeAttr(description)}">
+  <meta property="og:url" content="${escapeAttr(canonical)}">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="${escapeAttr(fullTitle)}">
+  <meta name="twitter:description" content="${escapeAttr(description)}">
+  <link rel="stylesheet" href="/styles.css">
+  ${extraHead}
+</head>
+<body>
+  <header class="site-header">
+    <nav>
+      <a class="brand" href="/">${escapeHtml(config.siteName)}</a>
+      <a href="/debit-order-tracker/">Debit order tracker</a>
+      <a href="/debt-snowball-vs-avalanche-spreadsheet/">Debt snowball vs avalanche</a>
+      <a href="${escapeAttr(config.storeUrl)}">Payday Ready store</a>
+    </nav>
+  </header>
+  <main>
+    ${body}
+  </main>
+  <footer class="site-footer">
+    <p><a href="${escapeAttr(config.storeUrl)}">${escapeHtml(config.storeUrl)}</a></p>
+  </footer>
+</body>
+</html>
+`;
+}
+
+function writePage(relativePath, contents) {
+  const outputPath = join(root, relativePath);
+  mkdirSync(dirname(outputPath), { recursive: true });
+  writeFileSync(outputPath, contents);
+}
+
+const parsedArticles = articles.map((article) => {
+  const markdown = readFileSync(join(root, article.source), "utf8");
+  const parsed = parseMarkdown(markdown, article.slug);
+  return { ...article, markdown, ...parsed };
+});
+
+const indexTitle = "Payday Ready";
+const indexOpening = "Payday Ready publishes budgeting guides and sells spreadsheet and workbook tools.";
+const indexDescription = metaDescription(indexOpening);
+
+const indexBody = `
+    <h1>${escapeHtml(indexTitle)}</h1>
+    <p>${escapeHtml(indexOpening)}</p>
+    <ul class="article-list">
+      ${parsedArticles
+        .map(
+          (article) =>
+            `<li><a href="/${article.slug}/">${escapeHtml(article.title)}</a></li>`
+        )
+        .join("\n      ")}
+    </ul>
+    <p><a href="${escapeAttr(config.storeUrl)}">Payday Ready store</a></p>
+`;
+
+writePage(
+  "index.html",
+  layout({
+    title: indexTitle,
+    description: indexDescription,
+    canonicalPath: "/",
+    body: indexBody,
+  })
+);
+
+for (const article of parsedArticles) {
+  const description = metaDescription(article.opening);
+  writePage(
+    `${article.slug}/index.html`,
+    layout({
+      title: article.title,
+      description,
+      canonicalPath: `/${article.slug}/`,
+      body: `<article>\n${article.html}\n</article>`,
+    })
+  );
+}
+
+const sitemapUrls = ["/", ...parsedArticles.map((article) => `/${article.slug}/`)];
+const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${sitemapUrls
+  .map(
+    (path) => `  <url>
+    <loc>${pageUrl(path)}</loc>
+  </url>`
+  )
+  .join("\n")}
+</urlset>
+`;
+writePage("sitemap.xml", sitemap);
+
+const robots = `User-agent: *
+Allow: /
+
+Sitemap: ${canonicalBaseUrl}/sitemap.xml
+`;
+writePage("robots.txt", robots);
+
+console.log(`Built static site with canonical base ${canonicalBaseUrl}`);

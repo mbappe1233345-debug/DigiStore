@@ -1,0 +1,8 @@
+{
+  "name": "digistore",
+  "private": true,
+  "description": "Static SEO pages for the Payday Ready store",
+  "scripts": {
+    "build": "node build.mjs"
+  }
+}

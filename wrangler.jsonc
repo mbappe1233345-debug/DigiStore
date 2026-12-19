@@ -1,0 +1,6 @@
+{
+  // Cloudflare Pages static hosting. Do not deploy from this repo unless asked.
+  "name": "digistore",
+  "compatibility_date": "2026-12-19",
+  "pages_build_output_dir": "."
+}

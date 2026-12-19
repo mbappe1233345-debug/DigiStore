@@ -1,0 +1,8 @@
+{
+  "canonicalBaseUrl": "https://digistore.vercel.app",
+  "canonicalBaseUrlNote": "Default placeholder until deploy. After the site is hosted, replace this with the real Vercel production URL (or the Cloudflare Pages URL if that is the live host), then run: node build.mjs",
+  "siteName": "Payday Ready",
+  "storeUrl": "https://paydayready.gumroad.com",
+  "utmSource": "seo",
+  "utmMedium": "website"
+}
