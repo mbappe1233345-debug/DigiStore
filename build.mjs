@@ -27,6 +27,26 @@ const articles = [
     slug: "debt-snowball-vs-avalanche-spreadsheet",
     source: "content/debt-snowball-vs-avalanche-spreadsheet.md",
   },
+  {
+    slug: "zero-based-budget-spreadsheet",
+    source: "content/zero-based-budget-spreadsheet.md",
+  },
+  {
+    slug: "sinking-funds",
+    source: "content/sinking-funds.md",
+  },
+  {
+    slug: "irregular-income-budget",
+    source: "content/irregular-income-budget.md",
+  },
+  {
+    slug: "cancel-stop-dispute-debit-order",
+    source: "content/cancel-stop-dispute-debit-order.md",
+  },
+  {
+    slug: "january-budget-long-pay-gap",
+    source: "content/january-budget-long-pay-gap.md",
+  },
 ];
 
 function escapeHtml(value) {
@@ -88,6 +108,7 @@ function renderInline(text, campaign) {
 
 function renderEmphasis(text) {
   let html = escapeHtml(text);
+  html = html.replace(/`([^`]+)`/g, "<code>$1</code>");
   html = html.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
   html = html.replace(/(^|[^*])\*([^*]+)\*(?!\*)/g, "$1<em>$2</em>");
   return html;

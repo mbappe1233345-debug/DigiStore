@@ -1,12 +1,17 @@
 # Payday Ready SEO pages
 
-Static site for the Payday Ready store. The two article pages keep the original article wording.
+Static site for the Payday Ready store. The article pages keep the original article wording.
 
 ## Pages
 
 - `/` — index
 - `/debit-order-tracker/` — Debit Order Tracker article
 - `/debt-snowball-vs-avalanche-spreadsheet/` — Debt Snowball vs Avalanche Spreadsheet article
+- `/zero-based-budget-spreadsheet/` — Zero-Based Budget Spreadsheet article
+- `/sinking-funds/` — Sinking Funds article
+- `/irregular-income-budget/` — Irregular Income Budget article
+- `/cancel-stop-dispute-debit-order/` — Cancel, Stop or Dispute a Debit Order article
+- `/january-budget-long-pay-gap/` — January Budget article
 
 ## Canonical base URL
 
@@ -30,7 +35,7 @@ The generated HTML, `sitemap.xml`, and `robots.txt` are committed so the site ca
 
 ## Vercel
 
-This repo is a static site. `vercel.json` sets the build command to `node build.mjs`, serves the repository root, and sets `trailingSlash` to `true` so `/debit-order-tracker/` and `/debt-snowball-vs-avalanche-spreadsheet/` are the URLs that serve the articles.
+This repo is a static site. `vercel.json` sets the build command to `node build.mjs`, serves the repository root, and sets `trailingSlash` to `true` so article URLs such as `/debit-order-tracker/` are the URLs that serve the articles.
 
 ## Cloudflare Pages
 
