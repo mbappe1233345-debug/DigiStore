@@ -1,6 +1,6 @@
 {
-  "canonicalBaseUrl": "https://digistore.vercel.app",
-  "canonicalBaseUrlNote": "Default placeholder until deploy. After the site is hosted, replace this with the real Vercel production URL (or the Cloudflare Pages URL if that is the live host), then run: node build.mjs",
+  "canonicalBaseUrl": "https://digistore-blush.vercel.app",
+  "canonicalBaseUrlNote": "Public Vercel production URL. Article canonicals use trailing slashes because that is the URL that serves the page. If the live host changes, update this value and run: node build.mjs",
   "siteName": "Payday Ready",
   "storeUrl": "https://paydayready.gumroad.com",
   "utmSource": "seo",

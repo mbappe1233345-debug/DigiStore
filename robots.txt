@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://digistore.vercel.app/sitemap.xml
+Sitemap: https://digistore-blush.vercel.app/sitemap.xml

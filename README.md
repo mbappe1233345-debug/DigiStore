@@ -12,7 +12,7 @@ Static site for the Payday Ready store. The two article pages keep the original 
 
 The intended production host lives in one place: `canonicalBaseUrl` in `config.json`.
 
-The current default is `https://digistore.vercel.app`. That value is a placeholder because deployment has not happened yet. After deploy, set `canonicalBaseUrl` to the real Vercel production URL (or the live Cloudflare Pages URL if that is the host), then run:
+The current value is `https://digistore-blush.vercel.app`. Canonical URLs keep a trailing slash on article pages, matching the URL that serves those pages. If the live host changes, update `canonicalBaseUrl` and run:
 
 ```bash
 node build.mjs
@@ -30,7 +30,7 @@ The generated HTML, `sitemap.xml`, and `robots.txt` are committed so the site ca
 
 ## Vercel
 
-This repo is a static site. `vercel.json` sets the build command to `node build.mjs` and serves the repository root.
+This repo is a static site. `vercel.json` sets the build command to `node build.mjs`, serves the repository root, and sets `trailingSlash` to `true` so `/debit-order-tracker/` and `/debt-snowball-vs-avalanche-spreadsheet/` are the URLs that serve the articles.
 
 ## Cloudflare Pages
 
