@@ -132,7 +132,7 @@ Add new months to your income list. If your lowest months have changed, adjust t
 
 ## Tools from Payday Ready
 
-- The [2027 Zero-Based Budget & Debt Payoff Spreadsheet](https://paydayready.gumroad.com/l/2027-budget-debt-spreadsheet) has separate income lines for salary and side or freelance income, a monthly budget that shows what is left to assign, and a Sinking Funds tab for irregular costs. It works in Excel and Google Sheets, in any currency.
-- The [Survive January Without New Debt workbook](https://paydayready.gumroad.com/l/survive-january-workbook) includes a 4-week bare-bones budget that can help in a lean month.
+- The [2027 Zero-Based Budget & Debt Payoff Spreadsheet](https://paydayready.gumroad.com/l/2027-budget-debt-spreadsheet/RESET20) has separate income lines for salary and side or freelance income, a monthly budget that shows what is left to assign, and a Sinking Funds tab for irregular costs. It works in Excel and Google Sheets, in any currency.
+- The [Survive January Without New Debt workbook](https://paydayready.gumroad.com/l/survive-january-workbook/RESET20) includes a 4-week bare-bones budget that can help in a lean month.
 
 *Payday Ready products are educational personal budgeting tools for organisation, not regulated financial, tax or credit advice.*

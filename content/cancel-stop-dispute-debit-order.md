@@ -103,7 +103,7 @@ A small table helps you keep track of dates:
 ## Tools from Payday Ready
 
 - To find every debit order before deciding what to cancel, see our guide: [Debit Order Tracker: How to List Every Debit Order Before Payday](https://digistore-blush.vercel.app/debit-order-tracker/).
-- The [2027 Zero-Based Budget & Debt Payoff Spreadsheet](https://paydayready.gumroad.com/l/2027-budget-debt-spreadsheet) includes a printable Monthly Bill Due-Date & Debit-Order Tracker with an Audit column for checking each debit order every quarter.
-- The [Survive January Without New Debt workbook](https://paydayready.gumroad.com/l/survive-january-workbook) includes a subscription and leak checklist and polite scripts for contacting service providers and creditors.
+- The [2027 Zero-Based Budget & Debt Payoff Spreadsheet](https://paydayready.gumroad.com/l/2027-budget-debt-spreadsheet/RESET20) includes a printable Monthly Bill Due-Date & Debit-Order Tracker with an Audit column for checking each debit order every quarter.
+- The [Survive January Without New Debt workbook](https://paydayready.gumroad.com/l/survive-january-workbook/RESET20) includes a subscription and leak checklist and polite scripts for contacting service providers and creditors.
 
 *Payday Ready products are educational personal budgeting tools for organisation, not regulated financial, tax or credit advice.*

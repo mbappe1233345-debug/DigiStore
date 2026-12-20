@@ -124,7 +124,7 @@ Once January is over, work out what the January extras cost in total. Divide tha
 ## Tools from Payday Ready
 
 - The [Free 48-Hour January Bill Triage & Weekly Envelope Sheet](https://paydayready.gumroad.com/l/free-january-bill-triage) is a one-page printable that compares your cash with the bills due before your next payday and works out a weekly spending cap.
-- The [Survive January Without New Debt workbook](https://paydayready.gumroad.com/l/survive-january-workbook) covers a 48-hour triage, a cash and bill audit, a 4-week bare-bones budget, a grocery plan and scripts for contacting creditors.
+- The [Survive January Without New Debt workbook](https://paydayready.gumroad.com/l/survive-january-workbook/RESET20) covers a 48-hour triage, a cash and bill audit, a 4-week bare-bones budget, a grocery plan and scripts for contacting creditors.
 - To list debit orders by date first, see [Debit Order Tracker: How to List Every Debit Order Before Payday](https://digistore-blush.vercel.app/debit-order-tracker/).
 
 *Payday Ready products are educational personal budgeting tools for organisation, not regulated financial, tax or credit advice.*
