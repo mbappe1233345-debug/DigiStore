@@ -113,7 +113,7 @@ The MAX formula stops the Remaining column from showing a negative number if you
 
 ## Tools from Payday Ready
 
-- The [2027 Zero-Based Budget & Debt Payoff Spreadsheet](https://paydayready.gumroad.com/l/2027-budget-debt-spreadsheet) includes a Sinking Funds tab that calculates the remaining amount, the monthly amount needed and progress for each fund, with lines for an emergency fund, a December and January buffer, car costs, back to school, health costs and annual renewals. It works in Excel and Google Sheets, in any currency, and comes with a printable sinking fund and debt milestone sheet.
-- The [Survive January Without New Debt workbook](https://paydayready.gumroad.com/l/survive-january-workbook) includes a plan for preparing next December so the following January starts with cash set aside.
+- The [2027 Zero-Based Budget & Debt Payoff Spreadsheet](https://paydayready.gumroad.com/l/2027-budget-debt-spreadsheet/RESET20) includes a Sinking Funds tab that calculates the remaining amount, the monthly amount needed and progress for each fund, with lines for an emergency fund, a December and January buffer, car costs, back to school, health costs and annual renewals. It works in Excel and Google Sheets, in any currency, and comes with a printable sinking fund and debt milestone sheet.
+- The [Survive January Without New Debt workbook](https://paydayready.gumroad.com/l/survive-january-workbook/RESET20) includes a plan for preparing next December so the following January starts with cash set aside.
 
 *Payday Ready products are educational personal budgeting tools for organisation, not regulated financial, tax or credit advice.*

@@ -75,8 +75,8 @@ There is no single right answer. The best method is the one you will stick with.
 
 ## Tools from Payday Ready
 
-- The [2027 Zero-Based Budget & Debt Payoff Spreadsheet](https://paydayready.gumroad.com/l/2027-budget-debt-spreadsheet) has a Debt Payoff tab that ranks up to 10 debts by snowball (smallest balance) and avalanche (highest APR) automatically. It also shows an estimated monthly interest for each debt, a weighted average APR, and an estimate of how many months each debt would take at its minimum payment. It works in Excel and Google Sheets, in any currency, and comes with a printable debt and sinking fund milestone sheet.
-- The [Survive January Without New Debt workbook](https://paydayready.gumroad.com/l/survive-january-workbook) includes a Debt Triage Matrix for deciding what to pay first when cash is tight, plus creditor scripts.
-- To get both, plus 60 AI personal finance prompts, see the [Complete 2027 Budget & Cash-Flow Bundle](https://paydayready.gumroad.com/l/complete-2027-budget-bundle).
+- The [2027 Zero-Based Budget & Debt Payoff Spreadsheet](https://paydayready.gumroad.com/l/2027-budget-debt-spreadsheet/RESET20) has a Debt Payoff tab that ranks up to 10 debts by snowball (smallest balance) and avalanche (highest APR) automatically. It also shows an estimated monthly interest for each debt, a weighted average APR, and an estimate of how many months each debt would take at its minimum payment. It works in Excel and Google Sheets, in any currency, and comes with a printable debt and sinking fund milestone sheet.
+- The [Survive January Without New Debt workbook](https://paydayready.gumroad.com/l/survive-january-workbook/RESET20) includes a Debt Triage Matrix for deciding what to pay first when cash is tight, plus creditor scripts.
+- To get both, plus 60 AI personal finance prompts, see the [Complete 2027 Budget & Cash-Flow Bundle](https://paydayready.gumroad.com/l/complete-2027-budget-bundle/RESET20).
 
 *Payday Ready products are educational personal budgeting tools for organisation, not regulated financial, tax or credit advice.*

@@ -11,10 +11,10 @@ if (!canonicalBaseUrl) {
 }
 
 const PRODUCT_URLS = new Set([
-  "https://paydayready.gumroad.com/l/2027-budget-debt-spreadsheet",
-  "https://paydayready.gumroad.com/l/survive-january-workbook",
-  "https://paydayready.gumroad.com/l/60-ai-finance-prompts",
-  "https://paydayready.gumroad.com/l/complete-2027-budget-bundle",
+  "https://paydayready.gumroad.com/l/2027-budget-debt-spreadsheet/RESET20",
+  "https://paydayready.gumroad.com/l/survive-january-workbook/RESET20",
+  "https://paydayready.gumroad.com/l/60-ai-finance-prompts/RESET20",
+  "https://paydayready.gumroad.com/l/complete-2027-budget-bundle/RESET20",
   "https://paydayready.gumroad.com/l/free-january-bill-triage",
 ]);
 
