@@ -129,7 +129,7 @@ Moving money between categories is normal. It is how the budget stays realistic 
 
 ## Tools from Payday Ready
 
-- The [2027 Zero-Based Budget & Debt Payoff Spreadsheet](https://paydayready.gumroad.com/l/2027-budget-debt-spreadsheet/RESET20) has a Monthly Budget tab set up for zero-based budgeting, with a Left to Assign figure, Actual amounts pulled from a transaction log, and separate tabs for debt payoff and sinking funds. It works in Excel and Google Sheets and in any currency, and includes printable budget worksheets.
+- The [2027 Zero-Based Budget & Debt Payoff Spreadsheet](https://paydayready.gumroad.com/l/2027-budget-debt-spreadsheet) has a Monthly Budget tab set up for zero-based budgeting, with a Left to Assign figure, Actual amounts pulled from a transaction log, and separate tabs for debt payoff and sinking funds. It works in Excel and Google Sheets and in any currency, and includes printable budget worksheets.
 - If January is already tight, the [Free 48-Hour January Bill Triage & Weekly Envelope Sheet](https://paydayready.gumroad.com/l/free-january-bill-triage) compares your cash with the bills due before your next payday and works out a weekly spending cap.
 
 *Payday Ready products are educational personal budgeting tools for organisation, not regulated financial, tax or credit advice.*
