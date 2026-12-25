@@ -66,6 +66,11 @@ main {
   margin-bottom: 1.5rem;
 }
 
+main p,
+main li {
+  overflow-wrap: anywhere;
+}
+
 h1,
 h2 {
   line-height: 1.25;
@@ -112,6 +117,8 @@ td {
   padding: 0.45rem 0.55rem;
   text-align: left;
   vertical-align: top;
+  overflow-wrap: normal;
+  word-break: normal;
 }
 
 th {

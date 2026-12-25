@@ -12,6 +12,9 @@ Static site for the Payday Ready store. The article pages keep the original arti
 - `/irregular-income-budget/` — Irregular Income Budget article
 - `/cancel-stop-dispute-debit-order/` — Cancel, Stop or Dispute a Debit Order article
 - `/january-budget-long-pay-gap/` — January Budget article
+- `/budget-spreadsheet-vs-budgeting-apps/` — Budget Spreadsheet vs Budgeting Apps article
+- `/paycheck-to-paycheck-budget-template/` — Paycheck-to-Paycheck Budget Template article
+- `/biweekly-paycheck-budget-spreadsheet/` — Biweekly Paycheck Budget Spreadsheet article
 
 ## Canonical base URL
 

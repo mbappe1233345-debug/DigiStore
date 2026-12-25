@@ -10,12 +10,16 @@ if (!canonicalBaseUrl) {
   throw new Error("config.json must set canonicalBaseUrl");
 }
 
+const FREE_WORKSHEET_URL =
+  "https://paydayready.gumroad.com/l/free-january-bill-triage";
+const FREE_WORKSHEET_HREF = `${FREE_WORKSHEET_URL}?price=0&wanted=true`;
+
 const PRODUCT_URLS = new Set([
   "https://paydayready.gumroad.com/l/2027-budget-debt-spreadsheet",
   "https://paydayready.gumroad.com/l/survive-january-workbook",
   "https://paydayready.gumroad.com/l/60-ai-finance-prompts",
   "https://paydayready.gumroad.com/l/complete-2027-budget-bundle",
-  "https://paydayready.gumroad.com/l/free-january-bill-triage",
+  FREE_WORKSHEET_URL,
 ]);
 
 const articles = [
@@ -47,6 +51,24 @@ const articles = [
     slug: "january-budget-long-pay-gap",
     source: "content/january-budget-long-pay-gap.md",
   },
+  {
+    slug: "budget-spreadsheet-vs-budgeting-apps",
+    source: "content/budget-spreadsheet-vs-budgeting-apps.md",
+    description:
+      "Compare a one-time budget spreadsheet against YNAB, Monarch Money, and EveryDollar in 2027. Verified 1-year and 3-year costs, bank-sync tradeoffs, and a 10-minute setup example.",
+  },
+  {
+    slug: "paycheck-to-paycheck-budget-template",
+    source: "content/paycheck-to-paycheck-budget-template.md",
+    description:
+      "A practical 2027 paycheck-to-paycheck budget method and free January worksheet to cover rent, debit orders, groceries, and debt without running out before late January.",
+  },
+  {
+    slug: "biweekly-paycheck-budget-spreadsheet",
+    source: "content/biweekly-paycheck-budget-spreadsheet.md",
+    description:
+      "Stop guessing which paycheck covers rent and bills. Use this 2027 biweekly paycheck budget spreadsheet method to map every payday, protect bill money, and plan 3-paycheck months.",
+  },
 ];
 
 function escapeHtml(value) {
@@ -66,12 +88,32 @@ function pageUrl(path) {
   return `${canonicalBaseUrl}${path}`;
 }
 
+function productBaseUrl(href) {
+  try {
+    const parsed = new URL(href);
+    return `${parsed.origin}${parsed.pathname}`;
+  } catch {
+    return href;
+  }
+}
+
 function withUtm(url, campaign) {
   const parsed = new URL(url);
   parsed.searchParams.set("utm_source", config.utmSource);
   parsed.searchParams.set("utm_medium", config.utmMedium);
   parsed.searchParams.set("utm_campaign", campaign);
   return parsed.toString();
+}
+
+function productHref(href, campaign) {
+  const base = productBaseUrl(href);
+  if (base === FREE_WORKSHEET_URL) {
+    return FREE_WORKSHEET_HREF;
+  }
+  if (PRODUCT_URLS.has(base)) {
+    return withUtm(href, campaign);
+  }
+  return href;
 }
 
 function renderInline(text, campaign) {
@@ -95,10 +137,7 @@ function renderInline(text, campaign) {
   return tokens
     .map((token) => {
       if (token.type === "link") {
-        let href = token.href;
-        if (PRODUCT_URLS.has(href)) {
-          href = withUtm(href, campaign);
-        }
+        const href = productHref(token.href, campaign);
         return `<a href="${escapeAttr(href)}">${renderEmphasis(token.text)}</a>`;
       }
       return renderEmphasis(token.value);
@@ -312,7 +351,7 @@ writePage(
 );
 
 for (const article of parsedArticles) {
-  const description = metaDescription(article.opening);
+  const description = article.description || metaDescription(article.opening);
   writePage(
     `${article.slug}/index.html`,
     layout({
