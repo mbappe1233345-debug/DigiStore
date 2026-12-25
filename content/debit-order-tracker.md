@@ -82,7 +82,7 @@ Print one copy per month, or reuse a laminated copy with a dry-erase marker.
 
 ## Free and paid tools from Payday Ready
 
-- **Free:** the [Free 48-Hour January Bill Triage & Weekly Envelope Sheet](https://paydayready.gumroad.com/l/free-january-bill-triage) is a one-page printable that compares your cash on hand with the debit orders due before your next payday, then works out a weekly spending cap. It's a good first step if January is already tight.
+- **Free:** the [Free 48-Hour January Bill Triage & Weekly Envelope Sheet](https://paydayready.gumroad.com/l/free-january-bill-triage?price=0&wanted=true) is a one-page printable that compares your cash on hand with the debit orders due before your next payday, then works out a weekly spending cap. It's a good first step if January is already tight.
 - **Printable debit order tracker:** the [2027 Zero-Based Budget & Debt Payoff Spreadsheet](https://paydayready.gumroad.com/l/2027-budget-debt-spreadsheet) includes a printable "Monthly Bill Due-Date & Debit-Order Tracker" with Due Day, Bill/Creditor, Amount, Method, Paid and Audit columns, along with the 6-tab Excel and Google Sheets budget and debt payoff workbook.
 - **Full January plan:** if you want a step-by-step reset for the whole month, the [Survive January Without New Debt workbook](https://paydayready.gumroad.com/l/survive-january-workbook) covers a 48-hour triage, a subscription and leak checklist, a 4-week bare-bones budget and scripts for contacting creditors.
 
