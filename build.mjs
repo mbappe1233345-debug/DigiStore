@@ -13,6 +13,20 @@ if (!canonicalBaseUrl) {
 const FREE_WORKSHEET_URL =
   "https://paydayready.gumroad.com/l/free-january-bill-triage";
 const FREE_WORKSHEET_HREF = `${FREE_WORKSHEET_URL}?price=0&wanted=true`;
+const BUNDLE_CHECKOUT_HREF =
+  "https://paydayready.gumroad.com/l/complete-2027-budget-bundle/NEWYEAR20?wanted=true";
+const SPREADSHEET_CHECKOUT_HREF =
+  "https://paydayready.gumroad.com/l/2027-budget-debt-spreadsheet/NEWYEAR20?wanted=true";
+
+// Temporary New Year 2027 campaign. After Sunday 3 Jan 2027 at 9:59 AM SAST,
+// set enabled to false and run `node build.mjs` to restore the previous links
+// and remove the offer strip and homepage checkout buttons.
+const NEW_YEAR_2027_OFFER = {
+  enabled: true,
+  code: "NEWYEAR20",
+  banner:
+    "New Year 2027 offer: Save 20% on all paid Payday Ready tools with code NEWYEAR20 through Sunday 3 Jan 2027 at 9:59 AM SAST.",
+};
 
 const PRODUCT_URLS = new Set([
   "https://paydayready.gumroad.com/l/2027-budget-debt-spreadsheet",
@@ -20,6 +34,12 @@ const PRODUCT_URLS = new Set([
   "https://paydayready.gumroad.com/l/60-ai-finance-prompts",
   "https://paydayready.gumroad.com/l/complete-2027-budget-bundle",
   FREE_WORKSHEET_URL,
+]);
+
+const DISCOUNT_PRODUCT_URLS = new Set([
+  "https://paydayready.gumroad.com/l/2027-budget-debt-spreadsheet",
+  "https://paydayready.gumroad.com/l/survive-january-workbook",
+  "https://paydayready.gumroad.com/l/complete-2027-budget-bundle",
 ]);
 
 const articles = [
@@ -91,7 +111,12 @@ function pageUrl(path) {
 function productBaseUrl(href) {
   try {
     const parsed = new URL(href);
-    return `${parsed.origin}${parsed.pathname}`;
+    let pathname = parsed.pathname.replace(/\/+$/, "");
+    const offerSuffix = `/${NEW_YEAR_2027_OFFER.code}`;
+    if (pathname.endsWith(offerSuffix)) {
+      pathname = pathname.slice(0, -offerSuffix.length);
+    }
+    return `${parsed.origin}${pathname}`;
   } catch {
     return href;
   }
@@ -111,9 +136,33 @@ function productHref(href, campaign) {
     return FREE_WORKSHEET_HREF;
   }
   if (PRODUCT_URLS.has(base)) {
+    if (NEW_YEAR_2027_OFFER.enabled && DISCOUNT_PRODUCT_URLS.has(base)) {
+      return withUtm(
+        `${base}/${NEW_YEAR_2027_OFFER.code}?wanted=true`,
+        campaign
+      );
+    }
     return withUtm(href, campaign);
   }
   return href;
+}
+
+function offerStripHtml() {
+  if (!NEW_YEAR_2027_OFFER.enabled) return "";
+  return `  <div class="offer-strip" role="region" aria-label="New Year 2027 offer">
+    <p>${escapeHtml(NEW_YEAR_2027_OFFER.banner)}</p>
+  </div>
+`;
+}
+
+function homepageOfferCtasHtml() {
+  if (!NEW_YEAR_2027_OFFER.enabled) return "";
+  return `    <div class="offer-ctas">
+      <a class="cta" href="${escapeAttr(FREE_WORKSHEET_HREF)}">Free January Budget Worksheet ($0)</a>
+      <a class="cta" href="${escapeAttr(BUNDLE_CHECKOUT_HREF)}">2027 Budget Planner Bundle ($12 with NEWYEAR20, regular $15)</a>
+      <a class="cta" href="${escapeAttr(SPREADSHEET_CHECKOUT_HREF)}">2027 Budget Spreadsheet &amp; Debt Tracker ($7.20 with NEWYEAR20, regular $9)</a>
+    </div>
+`;
 }
 
 function renderInline(text, campaign) {
@@ -291,7 +340,7 @@ function layout({ title, description, canonicalPath, body, extraHead = "" }) {
   ${extraHead}
 </head>
 <body>
-  <header class="site-header">
+${offerStripHtml()}  <header class="site-header">
     <nav>
       <a class="brand" href="/">${escapeHtml(config.siteName)}</a>
       <a href="/debit-order-tracker/">Debit order tracker</a>
@@ -329,7 +378,7 @@ const indexDescription = metaDescription(indexOpening);
 const indexBody = `
     <h1>${escapeHtml(indexTitle)}</h1>
     <p>${escapeHtml(indexOpening)}</p>
-    <ul class="article-list">
+${homepageOfferCtasHtml()}    <ul class="article-list">
       ${parsedArticles
         .map(
           (article) =>
