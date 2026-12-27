@@ -33,12 +33,55 @@ a:hover {
   color: var(--link-hover);
 }
 
+.offer-strip {
+  background: #1c1917;
+  color: #fafaf9;
+  font-family: system-ui, sans-serif;
+  font-size: 0.9rem;
+  line-height: 1.45;
+  padding: 0.7rem 1rem;
+  text-align: center;
+}
+
+.offer-strip p {
+  margin: 0 auto;
+  width: min(46rem, 100%);
+}
+
 .site-header,
 .site-footer,
 main {
   width: min(46rem, calc(100% - 2rem));
   margin-left: auto;
   margin-right: auto;
+}
+
+.offer-ctas {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  margin: 1.25rem 0 1.5rem;
+}
+
+.cta {
+  display: block;
+  text-align: center;
+  text-decoration: none;
+  font-family: system-ui, sans-serif;
+  font-size: 0.95rem;
+  font-weight: 650;
+  line-height: 1.35;
+  padding: 0.75rem 1rem;
+  border-radius: 0.4rem;
+  border: 1px solid #1d4ed8;
+  background: #1d4ed8;
+  color: #ffffff;
+}
+
+.cta:hover {
+  background: #1e3a8a;
+  border-color: #1e3a8a;
+  color: #ffffff;
 }
 
 .site-header {

@@ -36,6 +36,10 @@ node build.mjs
 
 The generated HTML, `sitemap.xml`, and `robots.txt` are committed so the site can be hosted as static files with no paid services.
 
+## New Year 2027 offer
+
+Until Sunday 3 Jan 2027 at 9:59 AM SAST, `build.mjs` shows a site-wide offer strip, homepage checkout buttons, and `/NEWYEAR20?wanted=true` on paid spreadsheet, workbook, and bundle links. To remove the campaign after it ends, set `NEW_YEAR_2027_OFFER.enabled` to `false` in `build.mjs` and run `node build.mjs`.
+
 ## Vercel
 
 This repo is a static site. `vercel.json` sets the build command to `node build.mjs`, serves the repository root, and sets `trailingSlash` to `true` so article URLs such as `/debit-order-tracker/` are the URLs that serve the articles.
