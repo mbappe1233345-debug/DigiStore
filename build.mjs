@@ -108,6 +108,68 @@ function pageUrl(path) {
   return `${canonicalBaseUrl}${path}`;
 }
 
+const INDEXNOW_KEY = "2ebd41a07dadacee53b244a617df4b64";
+
+function jsonLdScript(data) {
+  return `<script type="application/ld+json">
+${JSON.stringify(data, null, 2)}
+</script>`;
+}
+
+function publisherOrganization() {
+  return {
+    "@type": "Organization",
+    name: config.siteName,
+    url: pageUrl("/"),
+  };
+}
+
+function homeJsonLd(description) {
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": `${canonicalBaseUrl}/#org`,
+        name: config.siteName,
+        url: pageUrl("/"),
+        sameAs: [
+          "https://paydayready.gumroad.com/",
+          "https://x.com/paydayready",
+        ],
+      },
+      {
+        "@type": "WebSite",
+        "@id": `${canonicalBaseUrl}/#website`,
+        name: config.siteName,
+        url: pageUrl("/"),
+        description,
+        publisher: {
+          "@id": `${canonicalBaseUrl}/#org`,
+        },
+      },
+    ],
+  };
+}
+
+function articleJsonLd({ title, description, canonicalPath }) {
+  const url = pageUrl(canonicalPath);
+  return {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: title,
+    description,
+    url,
+    mainEntityOfPage: url,
+    inLanguage: "en",
+    author: publisherOrganization(),
+    publisher: publisherOrganization(),
+    isPartOf: {
+      "@id": `${canonicalBaseUrl}/#website`,
+    },
+  };
+}
+
 function productBaseUrl(href) {
   try {
     const parsed = new URL(href);
@@ -396,6 +458,7 @@ writePage(
     description: indexDescription,
     canonicalPath: "/",
     body: indexBody,
+    extraHead: jsonLdScript(homeJsonLd(indexDescription)),
   })
 );
 
@@ -408,6 +471,13 @@ for (const article of parsedArticles) {
       description,
       canonicalPath: `/${article.slug}/`,
       body: `<article>\n${article.html}\n</article>`,
+      extraHead: jsonLdScript(
+        articleJsonLd({
+          title: article.title,
+          description,
+          canonicalPath: `/${article.slug}/`,
+        })
+      ),
     })
   );
 }
@@ -432,5 +502,6 @@ Allow: /
 Sitemap: ${canonicalBaseUrl}/sitemap.xml
 `;
 writePage("robots.txt", robots);
+writeFileSync(join(root, `${INDEXNOW_KEY}.txt`), INDEXNOW_KEY);
 
 console.log(`Built static site with canonical base ${canonicalBaseUrl}`);
