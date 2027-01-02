@@ -44,7 +44,7 @@ Enter the minimum payment for every credit card, store account, loan and instalm
 
 ## Step 4: Estimate variable essentials
 
-Groceries, transport, fuel, medication and personal care change from month to month. Use your last two or three months of bank statements to find a realistic average rather than a hopeful number. If January includes school costs or higher prices, adjust the estimate for that.
+Groceries, transport, fuel, medication and personal care change from month to month. Use your last two or three months of bank statements to find a realistic average rather than a hopeful number. If January includes school costs or higher prices, adjust the estimate for that. To plan meals and a shopping list around that grocery amount, see our [grocery budget meal planner](https://digistore-blush.vercel.app/grocery-budget-meal-planner/).
 
 ## Step 5: Assign savings and sinking funds
 

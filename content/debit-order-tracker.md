@@ -67,6 +67,8 @@ Write your next payday at the top of the page. Then look at every debit order du
 
 Debit orders change. Prices go up, trials turn into paid plans, and new subscriptions get added. Once every three months, go down the list and check each amount against your latest statement. Tick a debit order only after you've confirmed the amount is still correct and you still want it.
 
+If you want a full-year view of bills, renewals and free trials, see our [bill and subscription tracker guide](https://digistore-blush.vercel.app/bill-and-subscription-tracker/).
+
 ## A simple printable layout
 
 You don't need an app for this. A one-page table with these columns is enough:

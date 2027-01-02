@@ -33,6 +33,9 @@ const PRODUCT_URLS = new Set([
   "https://paydayready.gumroad.com/l/survive-january-workbook",
   "https://paydayready.gumroad.com/l/60-ai-finance-prompts",
   "https://paydayready.gumroad.com/l/complete-2027-budget-bundle",
+  "https://paydayready.gumroad.com/l/2027-savings-challenge",
+  "https://paydayready.gumroad.com/l/bill-subscription-tracker",
+  "https://paydayready.gumroad.com/l/grocery-budget-meal-planner",
   FREE_WORKSHEET_URL,
 ]);
 
@@ -88,6 +91,27 @@ const articles = [
     source: "content/biweekly-paycheck-budget-spreadsheet.md",
     description:
       "Stop guessing which paycheck covers rent and bills. Use this 2027 biweekly paycheck budget spreadsheet method to map every payday, protect bill money, and plan 3-paycheck months.",
+  },
+  {
+    slug: "52-week-savings-challenge-2027-printable",
+    source: "content/52-week-savings-challenge-2027-printable.md",
+    description:
+      "Make a 2027 52 week savings challenge chart by hand or print one. Compare classic, reverse and flexible plans, with worked examples and a catch up method.",
+    isNew: true,
+  },
+  {
+    slug: "bill-and-subscription-tracker",
+    source: "content/bill-and-subscription-tracker.md",
+    description:
+      "Build a bill and subscription tracker for 2027. Map renewals, calculate yearly costs, and review subscriptions and free trials before they renew.",
+    isNew: true,
+  },
+  {
+    slug: "grocery-budget-meal-planner",
+    source: "content/grocery-budget-meal-planner.md",
+    description:
+      "Plan a week of meals around your grocery budget. Follow a step by step method with a sample household plan, pantry check, shopping list and monthly review.",
+    isNew: true,
   },
 ];
 
@@ -257,11 +281,14 @@ function renderInline(text, campaign) {
 }
 
 function renderEmphasis(text) {
-  let html = escapeHtml(text);
-  html = html.replace(/`([^`]+)`/g, "<code>$1</code>");
+  const codes = [];
+  let html = escapeHtml(text).replace(/`([^`]+)`/g, (_, code) => {
+    codes.push(`<code>${code}</code>`);
+    return `\u0000${codes.length - 1}\u0000`;
+  });
   html = html.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
   html = html.replace(/(^|[^*])\*([^*]+)\*(?!\*)/g, "$1<em>$2</em>");
-  return html;
+  return html.replace(/\u0000(\d+)\u0000/g, (_, index) => codes[Number(index)]);
 }
 
 function isTableSeparator(line) {
@@ -442,10 +469,12 @@ const indexBody = `
     <p>${escapeHtml(indexOpening)}</p>
 ${homepageOfferCtasHtml()}    <ul class="article-list">
       ${parsedArticles
-        .map(
-          (article) =>
-            `<li><a href="/${article.slug}/">${escapeHtml(article.title)}</a></li>`
-        )
+        .map((article) => {
+          const newLink = article.isNew
+            ? ` <a class="new-label" href="/${article.slug}/">New</a>`
+            : "";
+          return `<li><a href="/${article.slug}/">${escapeHtml(article.title)}</a>${newLink}</li>`;
+        })
         .join("\n      ")}
     </ul>
     <p><a href="${escapeAttr(config.storeUrl)}">Payday Ready store</a></p>
