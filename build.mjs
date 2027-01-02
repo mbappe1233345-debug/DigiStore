@@ -413,6 +413,7 @@ function layout({ title, description, canonicalPath, body, extraHead = "" }) {
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="google-site-verification" content="g0m42kJJO_1_6qpMOTuVltfLjIFeK1a1aepaU1I_hBU">
+  <meta name="google-site-verification" content="EkViQyWE9Sh1DaPDU3ZVN4SorrPRg5BFwIxzKMy5270">
   <meta name="msvalidate.01" content="B7819B226106835F76098950786100EF">
   <title>${escapeHtml(fullTitle)}</title>
   <meta name="description" content="${escapeAttr(description)}">
