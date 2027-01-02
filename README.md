@@ -15,6 +15,9 @@ Static site for the Payday Ready store. The article pages keep the original arti
 - `/budget-spreadsheet-vs-budgeting-apps/` — Budget Spreadsheet vs Budgeting Apps article
 - `/paycheck-to-paycheck-budget-template/` — Paycheck-to-Paycheck Budget Template article
 - `/biweekly-paycheck-budget-spreadsheet/` — Biweekly Paycheck Budget Spreadsheet article
+- `/52-week-savings-challenge-2027-printable/` — 52 Week Savings Challenge 2027 Printable article
+- `/bill-and-subscription-tracker/` — Bill and Subscription Tracker article
+- `/grocery-budget-meal-planner/` — Grocery Budget Meal Planner article
 
 ## Canonical base URL
 
